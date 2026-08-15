@@ -1,0 +1,1193 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ninja English Quest — Kelas 2 SD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#161A34;
+  --night2:#232a54;
+  --violet:#312a63;
+  --gold:#F0B429;
+  --gold-dim:#c99418;
+  --paper:#FAF3E3;
+  --paper-line:#e8dcbd;
+  --ink:#2B2440;
+  --red:#E8484A;
+  --blue:#3A86C8;
+  --green:#2FA88A;
+  --purple:#8B5CF6;
+  --muted:#9c9bd6;
+  --ok:#2FA88A;
+  --bad:#E8484A;
+  --radius:18px;
+  --shadow: 0 10px 30px rgba(10,10,30,0.35);
+}
+*{box-sizing:border-box;}
+body{margin:0;}
+#ninja-root{
+  font-family:'Nunito',sans-serif;
+  background:
+    radial-gradient(1200px 500px at 20% -10%, #2c2a68 0%, transparent 60%),
+    radial-gradient(900px 500px at 100% 0%, #1c2054 0%, transparent 55%),
+    linear-gradient(180deg, var(--night) 0%, #12142c 100%);
+  color:#fff;
+  min-height:100%;
+  padding:0 0 40px 0;
+  position:relative;
+  overflow-x:hidden;
+}
+#ninja-root .stars-bg{
+  position:absolute; inset:0; pointer-events:none; z-index:0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 10% 15%, rgba(255,255,255,.55) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 80% 8%, rgba(255,255,255,.4) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 40% 22%, rgba(255,255,255,.5) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 65% 40%, rgba(255,255,255,.35) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 92% 60%, rgba(255,255,255,.4) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 15% 70%, rgba(255,255,255,.35) 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 55% 85%, rgba(255,255,255,.4) 50%, transparent 51%);
+  background-size: 100% 100%;
+}
+.n-wrap{ position:relative; z-index:1; max-width:920px; margin:0 auto; padding:20px 16px 0;}
+
+/* Header */
+.n-header{
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:14px 18px; border-radius:20px;
+  background:linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.09);
+  backdrop-filter: blur(6px);
+}
+.n-title{ display:flex; align-items:center; gap:10px; }
+.n-title .emoji{ font-size:30px; filter:drop-shadow(0 3px 6px rgba(0,0,0,.4)); }
+.n-title h1{ font-family:'Baloo 2',sans-serif; font-size:19px; margin:0; line-height:1.15; }
+.n-title p{ margin:2px 0 0; font-size:11.5px; color:var(--muted); font-weight:700; letter-spacing:.3px;}
+.n-belt{
+  display:flex; align-items:center; gap:8px; background:rgba(0,0,0,.25);
+  padding:7px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.1); cursor:pointer;
+}
+.n-belt .dot{width:12px;height:12px;border-radius:50%; box-shadow:0 0 8px currentColor;}
+.n-belt span{ font-size:12.5px; font-weight:800; font-family:'Baloo 2',sans-serif;}
+.n-nav{ display:flex; gap:8px; margin-top:14px; }
+.n-navbtn{
+  flex:1; text-align:center; padding:10px 8px; border-radius:14px; border:1px solid rgba(255,255,255,.1);
+  background:rgba(255,255,255,.05); color:#dcdcff; font-weight:800; font-family:'Baloo 2',sans-serif; font-size:13px;
+  cursor:pointer; transition:.15s; user-select:none;
+}
+.n-navbtn.active{ background:linear-gradient(135deg,var(--gold),#e0961f); color:#3a2600; box-shadow:0 6px 18px rgba(240,180,41,.35); border-color:transparent;}
+.n-navbtn:hover:not(.active){ background:rgba(255,255,255,.1); }
+
+/* HOME / JOURNEY MAP */
+.n-view{ margin-top:18px; }
+.n-progress-summary{
+  display:flex; gap:10px; margin-bottom:18px;
+}
+.n-psum-card{
+  flex:1; background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.08);
+  border-radius:16px; padding:12px 10px; text-align:center;
+}
+.n-psum-card .big{ font-family:'Baloo 2',sans-serif; font-size:22px; font-weight:800; color:var(--gold);}
+.n-psum-card .lbl{ font-size:10.5px; color:var(--muted); font-weight:700; margin-top:2px;}
+
+.n-zone{ margin-bottom:26px; }
+.n-zone-head{
+  display:flex; align-items:center; gap:10px; margin-bottom:12px; padding-left:2px;
+}
+.n-zone-head .badge{
+  width:38px;height:38px;border-radius:12px; display:flex;align-items:center;justify-content:center;
+  font-size:19px; box-shadow:var(--shadow); flex-shrink:0;
+}
+.n-zone-head h3{ font-family:'Baloo 2',sans-serif; margin:0; font-size:15.5px;}
+.n-zone-head p{ margin:1px 0 0; font-size:11px; color:var(--muted); font-weight:700;}
+
+.n-path{
+  display:grid; grid-template-columns:repeat(auto-fill, minmax(74px,1fr)); gap:10px;
+}
+.n-node{
+  aspect-ratio:1/1; border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  cursor:pointer; position:relative; border:2px solid rgba(255,255,255,.08); transition:.15s;
+  background:rgba(255,255,255,.04);
+}
+.n-node:hover{ transform:translateY(-3px); }
+.n-node .dnum{ font-family:'Baloo 2',sans-serif; font-weight:800; font-size:11px; color:var(--muted); position:absolute; top:6px; left:8px;}
+.n-node .demoji{ font-size:24px; margin-top:4px;}
+.n-node .stars{ font-size:9px; letter-spacing:1px; margin-top:2px; color:var(--gold);}
+.n-node.locked{ opacity:.45; filter:grayscale(.4); }
+.n-node.done{ border-color:var(--gold); background:linear-gradient(160deg, rgba(240,180,41,.22), rgba(240,180,41,.05)); }
+.n-node.current{ border-color:#fff; box-shadow:0 0 0 3px rgba(255,255,255,.15), var(--shadow); }
+.n-node .lock{ position:absolute; top:6px; right:7px; font-size:10px; opacity:.8;}
+
+/* DAY MODAL */
+.n-overlay{
+  position:fixed; inset:0; background:rgba(8,8,20,.72); backdrop-filter:blur(3px);
+  display:flex; align-items:flex-end; justify-content:center; z-index:50; padding:0;
+}
+@media(min-width:700px){ .n-overlay{ align-items:center; padding:24px;} }
+.n-modal{
+  background:linear-gradient(180deg, #201b47, #171432);
+  width:100%; max-width:640px; max-height:92vh; overflow-y:auto;
+  border-radius:24px 24px 0 0; border:1px solid rgba(255,255,255,.1);
+  box-shadow:0 -10px 40px rgba(0,0,0,.5);
+}
+@media(min-width:700px){ .n-modal{ border-radius:24px; max-height:88vh;} }
+.n-modal-head{
+  padding:18px 18px 12px; position:sticky; top:0; z-index:2;
+  background:linear-gradient(180deg, #201b47 70%, transparent);
+}
+.n-modal-head .top{ display:flex; justify-content:space-between; align-items:flex-start; }
+.n-modal-head h2{ font-family:'Baloo 2',sans-serif; margin:0; font-size:19px;}
+.n-modal-head .sub{ font-size:11.5px; color:var(--muted); font-weight:700; margin-top:2px;}
+.n-close{ background:rgba(255,255,255,.1); border:none; color:#fff; width:32px;height:32px;border-radius:10px; font-size:16px; cursor:pointer;}
+.n-tabs{ display:flex; gap:6px; margin-top:14px; overflow-x:auto; padding-bottom:2px;}
+.n-tab{
+  flex-shrink:0; padding:9px 13px; border-radius:12px; font-size:12.5px; font-weight:800; font-family:'Baloo 2',sans-serif;
+  background:rgba(255,255,255,.06); color:#cfcff0; cursor:pointer; border:1px solid rgba(255,255,255,.08); position:relative;
+}
+.n-tab.active{ background:#fff; color:var(--ink); }
+.n-tab .tick{ margin-left:4px; color:var(--green); }
+.n-tab.active .tick{ color:#1e9e78;}
+
+.n-body{ padding:6px 18px 24px; }
+.n-card{
+  background:var(--paper); color:var(--ink); border-radius:18px; padding:18px;
+  margin-bottom:14px; box-shadow:var(--shadow); position:relative;
+}
+.n-card h4{ font-family:'Baloo 2',sans-serif; margin:0 0 4px; font-size:14.5px;}
+.n-card .qn{ font-size:11px; color:#7a7196; font-weight:800; text-transform:uppercase; letter-spacing:.5px; margin-bottom:6px;}
+.n-sentence{ font-size:16px; font-weight:700; margin:8px 0 14px; line-height:1.4;}
+.n-emoji-big{ font-size:46px; text-align:center; margin:6px 0 12px; }
+
+.n-play-btn{
+  display:inline-flex; align-items:center; gap:8px; background:var(--blue); color:#fff; border:none;
+  padding:10px 16px; border-radius:12px; font-weight:800; font-family:'Baloo 2',sans-serif; cursor:pointer; font-size:13.5px;
+  box-shadow:0 4px 12px rgba(58,134,200,.4);
+}
+.n-play-btn:active{ transform:scale(.97); }
+.n-mic-btn{
+  display:inline-flex; align-items:center; gap:8px; background:var(--red); color:#fff; border:none;
+  padding:12px 18px; border-radius:14px; font-weight:800; font-family:'Baloo 2',sans-serif; cursor:pointer; font-size:14px;
+  box-shadow:0 4px 12px rgba(232,72,74,.4);
+}
+.n-mic-btn.listening{ background:#a52425; animation:pulse 1s infinite; }
+@keyframes pulse{ 0%,100%{transform:scale(1);} 50%{transform:scale(1.05);} }
+
+.n-options{ display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:8px;}
+.n-options.wide{ grid-template-columns:1fr; }
+.n-opt{
+  background:#fff; border:2px solid var(--paper-line); border-radius:12px; padding:11px 10px; text-align:center;
+  font-weight:800; font-size:13.5px; cursor:pointer; color:var(--ink); font-family:'Nunito',sans-serif;
+}
+.n-opt:hover{ border-color:var(--blue); }
+.n-opt.correct{ background:#e4f7f0; border-color:var(--ok); color:#166b52; }
+.n-opt.wrong{ background:#fce9e9; border-color:var(--bad); color:#a52425; }
+.n-opt.disabled{ pointer-events:none; }
+.n-feedback{ margin-top:10px; font-weight:800; font-size:13px; padding:8px 10px; border-radius:10px; display:none;}
+.n-feedback.show{ display:block; }
+.n-feedback.ok{ background:#e4f7f0; color:#166b52; }
+.n-feedback.bad{ background:#fce9e9; color:#a52425; }
+
+textarea.n-essay{
+  width:100%; min-height:120px; border-radius:12px; border:2px solid var(--paper-line); padding:12px;
+  font-family:'Nunito',sans-serif; font-size:14.5px; resize:vertical; color:var(--ink);
+}
+textarea.n-essay:focus{ outline:none; border-color:var(--blue); }
+.n-wordcount{ font-size:11.5px; color:#8a8298; margin-top:6px; font-weight:700;}
+.n-example{ margin-top:12px; background:#fff3d6; border:1px dashed var(--gold-dim); border-radius:10px; padding:9px 11px; font-size:12.5px; color:#6b5416;}
+.n-checklist{ margin-top:12px; display:flex; flex-direction:column; gap:6px;}
+.n-checklist label{ font-size:12.5px; font-weight:700; display:flex; align-items:center; gap:7px; color:#5c5470;}
+
+.n-save-btn{
+  width:100%; margin-top:6px; background:linear-gradient(135deg,var(--gold),#e0961f); border:none; color:#3a2600;
+  padding:13px; border-radius:14px; font-weight:800; font-family:'Baloo 2',sans-serif; font-size:14.5px; cursor:pointer;
+  box-shadow:0 6px 16px rgba(240,180,41,.3);
+}
+
+.n-tabscore{
+  display:flex; justify-content:space-between; align-items:center; background:rgba(255,255,255,.06);
+  padding:10px 14px; border-radius:12px; margin-bottom:14px; font-size:12.5px; font-weight:800;
+}
+.n-tabscore .val{ color:var(--gold); font-family:'Baloo 2',sans-serif; font-size:15px;}
+
+.n-daydone{
+  text-align:center; padding:22px 10px 6px;
+}
+.n-daydone .big-emoji{ font-size:56px; }
+.n-daydone h3{ font-family:'Baloo 2',sans-serif; font-size:20px; margin:8px 0 2px;}
+.n-starsrow{ font-size:30px; letter-spacing:6px; margin:10px 0;}
+.n-skillbars{ text-align:left; margin-top:16px; }
+
+/* skill bar */
+.n-skillbar-row{ margin-bottom:10px; }
+.n-skillbar-row .lbl{ display:flex; justify-content:space-between; font-size:12px; font-weight:800; margin-bottom:4px; color:#e6e6ff;}
+.n-skillbar-track{ height:10px; border-radius:6px; background:rgba(255,255,255,.1); overflow:hidden;}
+.n-skillbar-fill{ height:100%; border-radius:6px; }
+
+/* EVAL VIEW */
+.n-eval-card{
+  background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.09); border-radius:18px; padding:18px; margin-bottom:16px;
+}
+.n-eval-card h3{ font-family:'Baloo 2',sans-serif; margin:0 0 12px; font-size:15px; display:flex; align-items:center; gap:8px;}
+.n-belt-big{
+  display:flex; align-items:center; gap:16px; padding:6px 4px 10px;
+}
+.n-belt-strip{ width:60px; height:60px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-size:28px; box-shadow:var(--shadow); flex-shrink:0;}
+.n-belt-big h4{ font-family:'Baloo 2',sans-serif; margin:0; font-size:17px;}
+.n-belt-big p{ margin:3px 0 0; font-size:12px; color:var(--muted); font-weight:700;}
+.n-note-box{ background:rgba(240,180,41,.1); border:1px solid rgba(240,180,41,.35); border-radius:12px; padding:12px 14px; font-size:13px; line-height:1.55; margin-top:6px;}
+.n-note-box b{ color:var(--gold); }
+.n-empty{ text-align:center; padding:30px 10px; color:var(--muted); font-size:13.5px; font-weight:700;}
+.n-empty .em{ font-size:40px; display:block; margin-bottom:10px;}
+.n-reco{ display:flex; gap:10px; align-items:flex-start; background:rgba(255,255,255,.05); border-radius:12px; padding:12px; margin-bottom:8px;}
+.n-reco .ic{ font-size:20px; }
+.n-reco .txt{ font-size:12.5px; line-height:1.5; color:#e3e3fb;}
+.n-reco .txt b{ color:#fff; }
+.n-weektrend{ display:flex; gap:8px; align-items:flex-end; height:110px; margin-top:6px;}
+.n-weektrend .col{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; gap:6px;}
+.n-weektrend .bar{ width:60%; border-radius:8px 8px 4px 4px; min-height:4px; }
+.n-weektrend .lbl2{ font-size:10px; color:var(--muted); font-weight:800;}
+.n-weektrend .val2{ font-size:11px; font-weight:800; color:#fff;}
+
+.n-printbtn{
+  background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.15); color:#fff; padding:10px 16px; border-radius:12px;
+  font-weight:800; font-family:'Baloo 2',sans-serif; font-size:12.5px; cursor:pointer; margin-top:4px;
+}
+.n-resetbtn{ background:transparent; border:1px solid rgba(232,72,74,.4); color:#f0a0a1; padding:8px 14px; border-radius:10px; font-size:11.5px; font-weight:800; cursor:pointer;}
+
+/* GUIDE VIEW */
+.n-guide-card{ background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.09); border-radius:16px; padding:16px; margin-bottom:12px;}
+.n-guide-card h4{ font-family:'Baloo 2',sans-serif; margin:0 0 6px; font-size:14px; display:flex;gap:8px;align-items:center;}
+.n-guide-card p{ font-size:12.5px; line-height:1.6; color:#dadaf5; margin:0;}
+.n-week-table{ width:100%; border-collapse:collapse; font-size:12px; margin-top:4px;}
+.n-week-table th{ text-align:left; color:var(--muted); font-weight:800; padding:6px 8px; border-bottom:1px solid rgba(255,255,255,.1);}
+.n-week-table td{ padding:7px 8px; border-bottom:1px solid rgba(255,255,255,.06); }
+.n-week-table tr:last-child td{border-bottom:none;}
+
+@media(max-width:420px){
+  .n-title h1{ font-size:16.5px; }
+  .n-node .demoji{ font-size:20px; }
+}
+</style>
+</head>
+<body>
+<div id="ninja-root">
+<div class="stars-bg"></div>
+<div class="n-wrap">
+
+  <div class="n-header">
+    <div class="n-title">
+      <div class="emoji">🥷</div>
+      <div>
+        <h1>Ninja English Quest</h1>
+        <p>Kelas 2 SD · Cambridge · Al Abidin</p>
+      </div>
+    </div>
+    <div class="n-belt" id="beltPill" title="Lihat evaluasi">
+      <div class="dot" id="beltDot" style="background:#e5e5e5;color:#e5e5e5;"></div>
+      <span id="beltLabel">Sabuk Putih</span>
+    </div>
+  </div>
+
+  <div class="n-nav">
+    <div class="n-navbtn active" data-view="home">🗺️ Peta Petualangan</div>
+    <div class="n-navbtn" data-view="eval">📊 Laporan &amp; Evaluasi</div>
+    <div class="n-navbtn" data-view="guide">👪 Panduan Orang Tua</div>
+  </div>
+
+  <div id="viewHome" class="n-view"></div>
+  <div id="viewEval" class="n-view" style="display:none;"></div>
+  <div id="viewGuide" class="n-view" style="display:none;"></div>
+
+</div>
+</div>
+
+<div id="modalRoot"></div>
+
+<script>
+(function(){
+
+/* ===================== CURRICULUM DATA ===================== */
+function V(word, emoji, sentence){ return {word:word, emoji:emoji, sentence:sentence}; }
+function Q(q, options, answer){ return {q:q, options:options, answer:answer}; }
+
+var ZONES = [
+  {id:1, title:"Kuil Permulaan", sub:"Beginnings Temple", color:"var(--red)", icon:"🏮", days:[1,2,3,4,5,6,7]},
+  {id:2, title:"Kuil Kehidupan Sehari-hari", sub:"Daily Life Temple", color:"var(--blue)", icon:"⛩️", days:[8,9,10,11,12,13,14]},
+  {id:3, title:"Gunung Tata Bahasa", sub:"Grammar Mountain", color:"var(--green)", icon:"🏔️", days:[15,16,17,18,19,20,21]},
+  {id:4, title:"Istana Langit", sub:"Sky Castle of Champions", color:"var(--purple)", icon:"🏯", days:[22,23,24,25,26,27,28]},
+  {id:5, title:"Ujian Master Ninja", sub:"Final Trials", color:"var(--gold)", icon:"🐉", days:[29,30]}
+];
+
+var DAYS = {};
+
+DAYS[1] = {title:"Salam &amp; Perkenalan", topic:"Greetings & Introductions", icon:"👋",
+  vocab:[V("hello","👋","Hello, my name is Sam."), V("goodbye","👋","Goodbye, see you tomorrow."), V("friend","🧑‍🤝‍🧑","This is my friend."), V("teacher","👩‍🏫","My teacher is kind."), V("please","🙏","Please sit down.")],
+  essayPrompt:"Tulis 2 kalimat memperkenalkan dirimu.", essayExample:"My name is Aya. I am 8 years old.", essayMin:6,
+  quiz:[ Q("What do we say when we meet someone in the morning?",["Good night","Good morning","Goodbye"],1),
+         Q("Which word is NOT a greeting?",["Hello","Goodbye","Apple"],2) ]};
+
+DAYS[2] = {title:"Keluarga", topic:"Family Members", icon:"👨‍👩‍👧‍👦",
+  vocab:[V("mother","👩","My mother cooks dinner."), V("father","👨","My father drives a car."), V("sister","👧","I have one sister."), V("brother","👦","My brother plays football."), V("baby","👶","The baby is sleeping.")],
+  essayPrompt:"Ceritakan tentang keluargamu.", essayExample:"I have a mother, a father, and one sister.", essayMin:6,
+  quiz:[ Q("My father's mother is my ___.",["sister","grandmother","aunt"],1),
+         Q("Which word does NOT belong?",["mother","father","banana"],2) ]};
+
+DAYS[3] = {title:"Angka 1-20", topic:"Numbers 1-20", icon:"🔢",
+  vocab:[V("seven","7️⃣","I have seven apples."), V("twelve","🔟","There are twelve months in a year."), V("fifteen","🔟","She is fifteen years old."), V("twenty","🔟","Twenty students are in the class."), V("nine","9️⃣","Nine plus one is ten.")],
+  essayPrompt:"Tulis kalimat memakai angka lebih dari 10.", essayExample:"I have thirteen pencils.", essayMin:5,
+  quiz:[ Q("What number comes after nineteen?",["eighteen","twenty","twenty-one"],1),
+         Q("Seven + five = ?",["eleven","twelve","thirteen"],1) ]};
+
+DAYS[4] = {title:"Warna &amp; Bentuk", topic:"Colors & Shapes", icon:"🎨",
+  vocab:[V("red","🔴","The apple is red."), V("blue","🔵","The sky is blue."), V("green","🟢","The grass is green."), V("yellow","🟡","The sun is yellow."), V("circle","⭕","A ball is a circle.")],
+  essayPrompt:"Deskripsikan warna dan bentuk mainan favoritmu.", essayExample:"My ball is red and round.", essayMin:6,
+  quiz:[ Q("Mixing blue and yellow makes ___.",["green","purple","orange"],0),
+         Q("Which word is NOT a color?",["red","blue","happy"],2) ]};
+
+DAYS[5] = {title:"Hewan Ternak", topic:"Farm Animals", icon:"🐄",
+  vocab:[V("cow","🐄","The cow gives milk."), V("hen","🐔","The hen lays eggs."), V("sheep","🐑","The sheep has wool."), V("horse","🐴","The horse can run fast."), V("duck","🦆","The duck can swim.")],
+  essayPrompt:"Tulis tentang satu hewan ternak.", essayExample:"The cow is big and it gives milk.", essayMin:6,
+  quiz:[ Q("Which animal gives us eggs?",["cow","hen","horse"],1),
+         Q("Which animal says 'moo'?",["cow","duck","pig"],0) ]};
+
+DAYS[6] = {title:"Hewan Liar", topic:"Wild Animals", icon:"🦁",
+  vocab:[V("lion","🦁","The lion is the king of the jungle."), V("elephant","🐘","The elephant is very big."), V("tiger","🐯","The tiger has stripes."), V("monkey","🐒","The monkey climbs trees."), V("giraffe","🦒","The giraffe has a long neck.")],
+  essayPrompt:"Hewan liar apa yang paling kamu suka? Kenapa?", essayExample:"I like the elephant because it is big and gentle.", essayMin:7,
+  quiz:[ Q("Which animal has a long neck?",["giraffe","snake","lion"],0),
+         Q("Which animal has no legs?",["monkey","snake","tiger"],1) ]};
+
+DAYS[7] = {title:"Tantangan Minggu 1", topic:"Week 1 Challenge", icon:"🏆",
+  vocab:[V("hello","👋","Hello, my name is Sam."), V("mother","👩","My mother cooks dinner."), V("seven","7️⃣","I have seven apples."), V("red","🔴","The apple is red."), V("cow","🐄","The cow gives milk."), V("lion","🦁","The lion is the king of the jungle.")],
+  essayPrompt:"Tulis 3 kalimat memakai kata dari minggu ini (keluarga, angka, warna, atau hewan).", essayExample:"My mother is kind. I have seven pencils. The cow is white.", essayMin:10,
+  quiz:[ Q("Tom has a red ball and a blue box. What color is Tom's ball?",["red","blue","green"],0),
+         Q("Choose the correct greeting:",["Goodbye school","Good morning","Happy apple"],1),
+         Q("Which one is an animal?",["seven","lion","red"],1),
+         Q("My mother's daughter (not me) is my ___.",["sister","brother","father"],0) ]};
+
+DAYS[8] = {title:"Makanan &amp; Minuman", topic:"Food & Drinks", icon:"🍚",
+  vocab:[V("rice","🍚","I eat rice for lunch."), V("bread","🍞","She eats bread for breakfast."), V("milk","🥛","I drink milk every day."), V("egg","🥚","We eat eggs in the morning."), V("banana","🍌","The monkey eats a banana.")],
+  essayPrompt:"Apa makanan favoritmu?", essayExample:"My favorite food is rice with chicken.", essayMin:6,
+  quiz:[ Q("Which one is a drink, not food?",["bread","milk","egg"],1),
+         Q("We usually eat ___ for breakfast.",["bread","chair","shoe"],0) ]};
+
+DAYS[9] = {title:"Bagian Tubuh", topic:"Body Parts", icon:"👁️",
+  vocab:[V("eye","👁️","I see with my eyes."), V("ear","👂","I hear with my ears."), V("nose","👃","I smell with my nose."), V("hand","✋","I clap with my hands."), V("foot","🦶","I walk with my feet.")],
+  essayPrompt:"Tulis 2 kalimat tentang fungsi anggota tubuhmu.", essayExample:"I see with my eyes. I hear with my ears.", essayMin:6,
+  quiz:[ Q("Which body part do we use to smell?",["nose","ear","foot"],0),
+         Q("How many eyes does a person have?",["one","two","three"],1) ]};
+
+DAYS[10] = {title:"Pakaian", topic:"Clothes", icon:"👕",
+  vocab:[V("shirt","👕","He wears a blue shirt."), V("pants","👖","She wears black pants."), V("shoes","👟","I wear my shoes to school."), V("hat","🧢","The girl wears a hat."), V("dress","👗","She wears a pretty dress.")],
+  essayPrompt:"Kamu memakai baju apa hari ini?", essayExample:"I am wearing a red shirt and blue pants.", essayMin:6,
+  quiz:[ Q("Which one do we wear on our feet?",["hat","shoes","shirt"],1),
+         Q("She ___ a red dress.",["wear","wears","wearing"],1) ]};
+
+DAYS[11] = {title:"Cuaca &amp; Musim", topic:"Weather & Seasons", icon:"☀️",
+  vocab:[V("sunny","☀️","Today is sunny."), V("rainy","🌧️","It is rainy outside."), V("windy","💨","The wind is strong today."), V("cloudy","☁️","The sky is cloudy."), V("cold","🥶","Winter is cold.")],
+  essayPrompt:"Bagaimana cuaca hari ini?", essayExample:"Today is sunny and hot.", essayMin:5,
+  quiz:[ Q("We use an umbrella when it is ___.",["sunny","rainy","windy"],1),
+         Q("Which season is the coldest?",["summer","winter","spring"],1) ]};
+
+DAYS[12] = {title:"Hari, Bulan &amp; Waktu", topic:"Days, Months & Time", icon:"📅",
+  vocab:[V("Monday","🌅","School starts on Monday."), V("Sunday","🌇","We rest on Sunday."), V("January","🎉","The new year begins in January."), V("morning","🌅","I eat breakfast in the morning."), V("night","🌙","I sleep at night.")],
+  essayPrompt:"Hari apa favoritmu dalam seminggu? Kenapa?", essayExample:"My favorite day is Sunday because I play with my family.", essayMin:7,
+  quiz:[ Q("How many days are there in a week?",["five","six","seven"],2),
+         Q("Which month comes after January?",["December","February","March"],1) ]};
+
+DAYS[13] = {title:"Rumahku", topic:"My House & Rooms", icon:"🏠",
+  vocab:[V("bedroom","🛏️","I sleep in my bedroom."), V("kitchen","🍳","Mom cooks in the kitchen."), V("bathroom","🚿","I take a bath in the bathroom."), V("door","🚪","Please close the door."), V("window","🪟","I open the window in the morning.")],
+  essayPrompt:"Deskripsikan kamar tidurmu.", essayExample:"My bedroom has a bed and a window.", essayMin:6,
+  quiz:[ Q("Where do we cook food?",["bedroom","kitchen","bathroom"],1),
+         Q("We use a ___ to enter a room.",["window","door","roof"],1) ]};
+
+DAYS[14] = {title:"Tantangan Minggu 2", topic:"Week 2 Challenge", icon:"🏆",
+  vocab:[V("rice","🍚","Ani eats bread for breakfast."), V("eye","👁️","I see with my eyes."), V("shirt","👕","He wears a blue shirt."), V("sunny","☀️","Today is sunny."), V("Monday","🌅","School starts on Monday."), V("kitchen","🍳","Mom cooks in the kitchen.")],
+  essayPrompt:"Tulis 3 kalimat tentang rutinitas harianmu memakai kata minggu ini.", essayExample:"I wake up in the morning. I wear my shoes. I eat bread.", essayMin:10,
+  quiz:[ Q("Ani wakes up, wears her shoes, and eats bread before school. What does Ani eat?",["rice","bread","egg"],1),
+         Q("Which sentence is correct?",["She wear shoes.","She wears shoes.","She wearing shoes."],1),
+         Q("Which one is a room in the house?",["Monday","kitchen","sunny"],1),
+         Q("It is raining outside, so the weather is ___.",["sunny","rainy","windy"],1) ]};
+
+DAYS[15] = {title:"Kata Kerja &amp; Present Simple", topic:"Action Verbs", icon:"🏃",
+  vocab:[V("run","🏃","I run every morning."), V("walk","🚶","She walks to school."), V("eat","🍽️","He eats breakfast."), V("drink","🥤","They drink water."), V("read","📖","We read books.")],
+  essayPrompt:"Tulis 2 kalimat tentang aktivitas harianmu.", essayExample:"I eat breakfast. I read a book.", essayMin:6,
+  quiz:[ Q("She ___ (walk) to school every day.",["walk","walks","walking"],1),
+         Q("Which word is an action (verb)?",["happy","run","red"],1) ]};
+
+DAYS[16] = {title:"Kata Depan Tempat", topic:"Prepositions of Place", icon:"📦",
+  vocab:[V("in","📦","The cat is in the box."), V("on","🔝","The book is on the table."), V("under","⬇️","The ball is under the chair."), V("next to","↔️","The dog is next to the door."), V("behind","🌳","The tree is behind the house.")],
+  essayPrompt:"Di mana mainan favoritmu berada?", essayExample:"My teddy bear is on my bed.", essayMin:5,
+  quiz:[ Q("The cat is ___ the box (the cat is inside).",["in","on","under"],0),
+         Q("The ball is under the table. Where is the ball?",["on the table","under the table","next to the table"],1) ]};
+
+DAYS[17] = {title:"Kata Sifat &amp; Lawan Kata", topic:"Adjectives & Opposites", icon:"😄",
+  vocab:[V("big","🐘","The elephant is big."), V("small","🐜","The ant is small."), V("fast","🐆","The cheetah is fast."), V("slow","🐢","The turtle is slow."), V("happy","😄","I am happy today.")],
+  essayPrompt:"Bagaimana perasaanmu hari ini? Kenapa?", essayExample:"I feel happy because I am playing with my friends.", essayMin:6,
+  quiz:[ Q("What is the opposite of 'big'?",["small","tall","fast"],0),
+         Q("What is the opposite of 'happy'?",["sad","big","slow"],0) ]};
+
+DAYS[18] = {title:"Perbandingan", topic:"Comparisons", icon:"🐋",
+  vocab:[V("big","🐘","An elephant is big."), V("bigger","🐋","A whale is bigger."), V("biggest","🐋","The blue whale is the biggest."), V("small","🐜","A mouse is small."), V("tall","🌳","A tree is tall.")],
+  essayPrompt:"Bandingkan dua hewan.", essayExample:"An elephant is big, but a whale is bigger.", essayMin:7,
+  quiz:[ Q("An elephant is big. A whale is ___.",["big","bigger","biggest"],1),
+         Q("Choose the correct order from small to big:",["small, big, bigger","small, bigger, biggest","biggest, bigger, small"],1) ]};
+
+DAYS[19] = {title:"Peralatan Sekolah", topic:"School Objects", icon:"🎒",
+  vocab:[V("pencil","✏️","I write with a pencil."), V("book","📖","I read a book."), V("bag","🎒","I carry my bag to school."), V("ruler","📏","I measure with a ruler."), V("chair","🪑","I sit on a chair.")],
+  essayPrompt:"Apa isi tas sekolahmu?", essayExample:"In my bag, I have a book, a pencil, and a ruler.", essayMin:6,
+  quiz:[ Q("Which one do we use to measure length?",["ruler","eraser","bag"],0),
+         Q("Which word does NOT belong?",["pencil","ruler","banana"],2) ]};
+
+DAYS[20] = {title:"This/That/These/Those", topic:"Demonstratives & Plurals", icon:"📚",
+  vocab:[V("this book","📗","This is my book."), V("that book","📘","That is your book."), V("these books","📚","These are my books."), V("one cat","🐈","I have one cat."), V("two cats","🐈‍⬛","I have two cats.")],
+  essayPrompt:"Tulis kalimat memakai 'this' dan kalimat memakai 'these'.", essayExample:"This is my pencil. These are my pencils.", essayMin:6,
+  quiz:[ Q("Choose the correct plural of 'cat':",["cat","cats","cates"],1),
+         Q("We use '___' for things that are near and plural.",["this","that","these"],2) ]};
+
+DAYS[21] = {title:"Tantangan Minggu 3", topic:"Week 3 Challenge", icon:"🏆",
+  vocab:[V("run","🏃","I run every morning."), V("in","📦","The cat is in the box."), V("big","🐘","The elephant is big."), V("pencil","✏️","I write with a pencil."), V("these books","📚","These are my books.")],
+  essayPrompt:"Tulis 3 kalimat memakai kata kerja, kata sifat, dan peralatan sekolah.", essayExample:"I read a book. My bag is big. I write with a pencil.", essayMin:10,
+  quiz:[ Q("My bag is big and blue. My pencil is inside. What color is my bag?",["big","blue","small"],1),
+         Q("Choose the correct sentence:",["She run fast.","She runs fast.","She running fast."],1),
+         Q("The book is ___ the table (on top of it).",["on","under","behind"],0),
+         Q("What is the opposite of 'slow'?",["fast","small","sad"],0) ]};
+
+DAYS[22] = {title:"Perasaan &amp; Emosi", topic:"Feelings & Emotions", icon:"😄",
+  vocab:[V("happy","😄","I am happy today."), V("sad","😢","She is sad."), V("angry","😠","He is angry."), V("scared","😨","The baby is scared."), V("excited","🤩","We are excited for the trip.")],
+  essayPrompt:"Ceritakan saat kamu merasa sangat bahagia.", essayExample:"I felt happy when I got a new toy.", essayMin:6,
+  quiz:[ Q("How do you feel before a fun trip?",["excited","tired","angry"],0),
+         Q("Which word means very tired?",["sleepy","excited","angry"],0) ]};
+
+DAYS[23] = {title:"Olahraga &amp; Hobi", topic:"Sports & Hobbies", icon:"⚽",
+  vocab:[V("football","⚽","I play football with my friends."), V("swimming","🏊","She likes swimming."), V("dancing","💃","He enjoys dancing."), V("drawing","🎨","I love drawing pictures."), V("singing","🎤","She is singing a song.")],
+  essayPrompt:"Apa hobimu?", essayExample:"My hobby is drawing. I draw animals and flowers.", essayMin:6,
+  quiz:[ Q("Which sport do we play in water?",["football","swimming","dancing"],1),
+         Q("Which word is a hobby, not a sport?",["football","swimming","drawing"],2) ]};
+
+DAYS[24] = {title:"Memahami Bacaan I", topic:"Reading Comprehension I", icon:"🏞️", passage:"Rani goes to the park with her friend. They fly a kite. The sun is shining. Rani is very happy.",
+  vocab:[V("park","🏞️","Rani goes to the park with her friend."), V("kite","🪁","They fly a kite in the park."), V("sun","☀️","The sun is shining."), V("happy","😄","Rani is very happy.")],
+  essayPrompt:"Tulis apa yang kamu suka lakukan di taman.", essayExample:"I like to fly a kite and play with my friends.", essayMin:6,
+  quiz:[ Q("Where does Rani go?",["park","school","home"],0),
+         Q("What do they fly?",["kite","ball","book"],0),
+         Q("How does Rani feel?",["happy","sad","angry"],0),
+         Q("Who does Rani go with?",["her teacher","her friend","her sister"],1) ]};
+
+DAYS[25] = {title:"Memahami Bacaan II", topic:"Reading Comprehension II", icon:"🚜", passage:"Every morning, Budi goes to the farm. He feeds the chickens. He collects the eggs in a basket. Budi is happy to help his father.",
+  vocab:[V("farm","🚜","Every morning, Budi goes to the farm."), V("chicken","🐔","He feeds the chickens."), V("egg","🥚","He collects the eggs in a basket."), V("basket","🧺","He puts the eggs in a basket.")],
+  essayPrompt:"Tulis tentang cara kamu membantu keluargamu.", essayExample:"I help my mother clean the house.", essayMin:6,
+  quiz:[ Q("Where does Budi go every morning?",["farm","school","park"],0),
+         Q("What does Budi collect?",["eggs","kites","books"],0),
+         Q("Who does Budi help?",["his father","his teacher","his friend"],0),
+         Q("What does Budi put the eggs in?",["a bag","a basket","a box"],1) ]};
+
+DAYS[26] = {title:"Menyusun Kalimat", topic:"Sentence Building & Grammar", icon:"🧩",
+  vocab:[V("I play football","⚽","I play football."), V("She reads books","📖","She reads books."), V("He is happy","😄","He is happy.")],
+  essayPrompt:"Tulis 2 kalimat lengkap tentang harimu. Ingat: huruf besar di awal dan titik di akhir!", essayExample:"I woke up early. I ate breakfast with my family.", essayMin:6,
+  quiz:[ Q("Put in order: (football / play / I)",["I play football.","Football play I.","Play I football."],0),
+         Q("Put in order: (books / reads / She)",["She reads books.","Reads books she.","Books she reads."],0),
+         Q("Choose the correct sentence:",["He happy is.","He is happy.","Is he happy"],1),
+         Q("Choose the correct sentence:",["They plays football.","They play football.","They playing football."],1) ]};
+
+DAYS[27] = {title:"Menulis Cerita", topic:"Story Writing Practice", icon:"🦊", passage:"Once upon a time, a little rabbit lived in a forest. One day, she met a fox. They became good friends. They played together every day.",
+  vocab:[V("rabbit","🐰","A little rabbit lived in a forest."), V("forest","🌲","She lived in a forest."), V("fox","🦊","One day, she met a fox."), V("friends","🧑‍🤝‍🧑","They became good friends.")],
+  essayPrompt:"Tulis cerita pendek (3-4 kalimat) tentang kelinci di hutan. Gunakan kata: rabbit, forest, friend.", essayExample:"Once upon a time, a rabbit lived in a forest. She met a bird. They became friends. They played every day.", essayMin:12,
+  quiz:[ Q("Who lived in the forest?",["a rabbit","a fox","a bird"],0),
+         Q("Who did the rabbit meet?",["a fox","a dog","a cat"],0),
+         Q("What happened at the end of the story?",["They became friends","They fought","They ran away"],0),
+         Q("Which phrase means 'a long time ago' in stories?",["Once upon a time","The End","Suddenly"],0) ]};
+
+DAYS[28] = {title:"Tantangan Minggu 4", topic:"Week 4 Challenge", icon:"🏆",
+  vocab:[V("happy","😄","I am happy today."), V("football","⚽","I play football with my friends."), V("park","🏞️","Rani goes to the park."), V("rabbit","🐰","A rabbit lived in a forest.")],
+  essayPrompt:"Tulis paragraf pendek (4 kalimat) tentang hari favoritmu bulan ini.", essayExample:"My favorite day was when we went to the park. I flew a kite. I felt happy. I played with my friends.", essayMin:12,
+  quiz:[ Q("Which word means very tired?",["sleepy","excited","angry"],0),
+         Q("Choose the correct sentence:",["She play football.","She plays football.","She playing football."],1),
+         Q("In the farm story, what does Budi collect?",["eggs","kites","toys"],0),
+         Q("What is the opposite of 'happy'?",["sad","big","slow"],0) ]};
+
+DAYS[29] = {title:"Uji Coba Olimpiade Besar", topic:"Grand Olympiad Mock Test", icon:"🐉",
+  vocab:[V("family","👨‍👩‍👧‍👦","I love my family."), V("twelve","🔟","There are twelve months in a year."), V("green","🟢","The grass is green."), V("tiger","🐯","The tiger has stripes."), V("milk","🥛","I drink milk every day."), V("reads","📖","She reads books every day.")],
+  essayPrompt:"Tulis tentang apa yang kamu pelajari bulan ini.", essayExample:"This month I learned about animals, numbers, family, and how to write sentences.", essayMin:14,
+  quiz:[ Q("Which month comes after January?",["December","February","March"],1),
+         Q("What is the opposite of 'big'?",["small","tall","fast"],0),
+         Q("She ___ (read) books every day.",["read","reads","reading"],1),
+         Q("The ball is under the table. Where is the ball?",["on the table","under the table","next to the table"],1),
+         Q("Which animal has stripes?",["tiger","cow","duck"],0),
+         Q("Choose the correct plural of 'book':",["book","books","bookes"],1),
+         Q("Which one is a drink?",["milk","bread","egg"],0),
+         Q("Choose the correct sentence:",["They is happy.","They am happy.","They are happy."],2) ]};
+
+DAYS[30] = {title:"Ujian Akhir Master Ninja", topic:"Final Ninja Master Exam", icon:"🥋",
+  vocab:[V("teacher","👩‍🏫","My teacher is kind."), V("giraffe","🦒","The giraffe has a long neck."), V("kitchen","🍳","Mom cooks in the kitchen."), V("excited","🤩","We are excited for the trip."), V("ruler","📏","I measure with a ruler."), V("forest","🌲","She lived in a forest.")],
+  essayPrompt:"Tulis 4-5 kalimat mendeskripsikan dirimu memakai semua yang kamu pelajari bulan ini.", essayExample:"My name is Aya. I am 8 years old. I have one sister. My favorite color is blue. I like reading books.", essayMin:18,
+  quiz:[ Q("What number comes after nineteen?",["eighteen","twenty","twenty-one"],1),
+         Q("Which word is an action verb?",["happy","run","blue"],1),
+         Q("Where do we cook food?",["bedroom","kitchen","bathroom"],1),
+         Q("Choose the correct sentence:",["He walk to school.","He walks to school.","He walking to school."],1),
+         Q("Which animal has a long neck?",["giraffe","snake","lion"],0),
+         Q("What is the opposite of 'happy'?",["sad","big","slow"],0),
+         Q("Choose the correct order from small to big:",["small, bigger, biggest","biggest, small, bigger","bigger, small, biggest"],0),
+         Q("Which one do we use to measure length?",["ruler","eraser","bag"],0),
+         Q("Choose the correct plural of 'cat':",["cat","cats","cates"],1),
+         Q("A story usually begins with:",["The End","Once upon a time","Goodbye"],1) ]};
+
+/* Build distractor pool from all vocab words */
+var ALL_WORDS = [];
+Object.keys(DAYS).forEach(function(k){
+  DAYS[k].vocab.forEach(function(v){ if(ALL_WORDS.indexOf(v.word)===-1) ALL_WORDS.push(v.word); });
+});
+
+function shuffle(arr){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function pickDistractors(word, n){
+  var pool = ALL_WORDS.filter(function(w){ return w!==word; });
+  return shuffle(pool).slice(0,n);
+}
+
+/* Auto-build listening questions (max 3) from vocab */
+function buildListening(day){
+  var items = day.vocab.slice(0,3);
+  return items.map(function(v){
+    var distractors = pickDistractors(v.word,3);
+    var options = shuffle([v.word].concat(distractors));
+    return {sentence:v.sentence, emoji:v.emoji, options:options, answer:options.indexOf(v.word)};
+  });
+}
+/* Auto-build speaking prompts (max 4) from vocab */
+function buildSpeaking(day){
+  return day.vocab.slice(0,4).map(function(v){ return {word:v.word, emoji:v.emoji, sentence:v.sentence}; });
+}
+/* Quiz = day.quiz (already curated) */
+
+/* ===================== STATE ===================== */
+var STORAGE_KEY = "ninja-progress-v1";
+var progress = { days:{} };
+var currentView = "home";
+var currentDay = null;
+var dayState = null; // runtime state while modal open
+
+function hasClaudeStorage(){
+  return (typeof window.storage !== 'undefined') && window.storage && typeof window.storage.get === 'function';
+}
+async function loadProgress(){
+  try{
+    if(hasClaudeStorage()){
+      var res = await window.storage.get(STORAGE_KEY, false);
+      if(res && res.value){ progress = JSON.parse(res.value); }
+    } else {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if(raw){ progress = JSON.parse(raw); }
+    }
+  }catch(e){ /* no data yet */ }
+  renderAll();
+}
+async function saveProgress(){
+  try{
+    if(hasClaudeStorage()){
+      await window.storage.set(STORAGE_KEY, JSON.stringify(progress), false);
+    } else {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    }
+  }catch(e){}
+}
+
+function dayScoreOf(id){
+  var d = progress.days[id];
+  if(!d) return null;
+  var vals = [d.listening, d.speaking, d.essay, d.quiz].filter(function(v){return typeof v==='number';});
+  if(!vals.length) return null;
+  return Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length);
+}
+function starsOf(score){
+  if(score===null) return 0;
+  if(score>=85) return 3;
+  if(score>=65) return 2;
+  return 1;
+}
+function completedCount(){
+  return Object.keys(progress.days).filter(function(k){ return progress.days[k].completed; }).length;
+}
+function overallAvg(skill){
+  var vals=[];
+  Object.keys(progress.days).forEach(function(k){
+    var d = progress.days[k];
+    if(typeof d[skill]==='number') vals.push(d[skill]);
+  });
+  if(!vals.length) return null;
+  return Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length);
+}
+function beltInfo(){
+  var n = completedCount();
+  var belts = [
+    {min:0,name:"Sabuk Putih",color:"#e5e5e5",icon:"⚪"},
+    {min:6,name:"Sabuk Kuning",color:"#F0C929",icon:"🟡"},
+    {min:11,name:"Sabuk Oranye",color:"#F0932B",icon:"🟠"},
+    {min:16,name:"Sabuk Hijau",color:"#2FA88A",icon:"🟢"},
+    {min:21,name:"Sabuk Biru",color:"#3A86C8",icon:"🔵"},
+    {min:26,name:"Sabuk Hitam - Master Ninja",color:"#1a1a2e",icon:"⚫"}
+  ];
+  var current = belts[0];
+  belts.forEach(function(b){ if(n>=b.min) current=b; });
+  return current;
+}
+
+/* ===================== RENDER: HEADER BELT ===================== */
+function renderBelt(){
+  var b = beltInfo();
+  document.getElementById('beltDot').style.background = b.color;
+  document.getElementById('beltLabel').textContent = b.name;
+}
+
+/* ===================== RENDER: HOME ===================== */
+function renderHome(){
+  var el = document.getElementById('viewHome');
+  var n = completedCount();
+  var avgAll = overallAvg('quiz'); // placeholder, compute combined below
+  var combined = [];
+  Object.keys(progress.days).forEach(function(k){ var s=dayScoreOf(k); if(s!==null) combined.push(s); });
+  var avgScore = combined.length? Math.round(combined.reduce(function(a,b){return a+b;},0)/combined.length) : 0;
+
+  var html = '';
+  html += '<div class="n-progress-summary">'+
+    '<div class="n-psum-card"><div class="big">'+n+'/30</div><div class="lbl">HARI SELESAI</div></div>'+
+    '<div class="n-psum-card"><div class="big">'+avgScore+'%</div><div class="lbl">RATA-RATA SKOR</div></div>'+
+    '<div class="n-psum-card"><div class="big">'+beltInfo().icon+'</div><div class="lbl">'+beltInfo().name.toUpperCase()+'</div></div>'+
+  '</div>';
+
+  ZONES.forEach(function(zone){
+    html += '<div class="n-zone">';
+    html += '<div class="n-zone-head"><div class="badge" style="background:'+zone.color+';">'+zone.icon+'</div>'+
+      '<div><h3>'+zone.title+'</h3><p>'+zone.sub+'</p></div></div>';
+    html += '<div class="n-path">';
+    zone.days.forEach(function(dnum){
+      var d = DAYS[dnum];
+      var prog = progress.days[dnum];
+      var done = prog && prog.completed;
+      var score = dayScoreOf(dnum);
+      var stars = starsOf(score);
+      var prevDone = dnum===1 || (progress.days[dnum-1] && progress.days[dnum-1].completed);
+      var isCurrent = !done && prevDone;
+      var cls = 'n-node' + (done?' done':'') + (isCurrent?' current':'') + (!prevDone && !done?' locked':'');
+      html += '<div class="'+cls+'" data-day="'+dnum+'">'+
+        '<div class="dnum">D'+dnum+'</div>'+
+        (!prevDone && !done ? '<div class="lock">🔒</div>' : '') +
+        '<div class="demoji">'+d.icon+'</div>'+
+        '<div class="stars">'+(stars>0? '★'.repeat(stars)+'☆'.repeat(3-stars) : '')+'</div>'+
+      '</div>';
+    });
+    html += '</div></div>';
+  });
+
+  el.innerHTML = html;
+  el.querySelectorAll('.n-node').forEach(function(node){
+    node.addEventListener('click', function(){ openDay(parseInt(node.getAttribute('data-day'),10)); });
+  });
+}
+
+/* ===================== RENDER: EVAL ===================== */
+function renderEval(){
+  var el = document.getElementById('viewEval');
+  var n = completedCount();
+  if(n===0){
+    el.innerHTML = '<div class="n-eval-card"><div class="n-empty"><span class="em">📊</span>Belum ada data.<br>Selesaikan Hari 1 di Peta Petualangan untuk mulai melihat laporan di sini!</div></div>';
+    return;
+  }
+  var lAvg = overallAvg('listening')||0, sAvg = overallAvg('speaking')||0, eAvg = overallAvg('essay')||0, qAvg = overallAvg('quiz')||0;
+  var b = beltInfo();
+
+  var html = '';
+  html += '<div class="n-eval-card"><div class="n-belt-big">'+
+    '<div class="n-belt-strip" style="background:'+b.color+';">'+b.icon+'</div>'+
+    '<div><h4>'+b.name+'</h4><p>'+n+' dari 30 hari selesai · Rata-rata '+Math.round((lAvg+sAvg+eAvg+qAvg)/4)+'%</p></div>'+
+  '</div></div>';
+
+  html += '<div class="n-eval-card"><h3>🎯 Kemampuan per Skill</h3>';
+  html += skillBar('🎧 Listening', lAvg, 'var(--blue)');
+  html += skillBar('🎤 Speaking', sAvg, 'var(--red)');
+  html += skillBar('✍️ Writing (Essay)', eAvg, 'var(--green)');
+  html += skillBar('🧩 Grammar & Quiz', qAvg, 'var(--gold)');
+  html += '</div>';
+
+  // weekly trend
+  var weekAvgs = [1,2,3,4].map(function(w){
+    var range = w===1?[1,7]:w===2?[8,14]:w===3?[15,21]:[22,28];
+    var vals=[];
+    for(var i=range[0];i<=range[1];i++){ var s=dayScoreOf(i); if(s!==null) vals.push(s); }
+    return vals.length? Math.round(vals.reduce(function(a,c){return a+c;},0)/vals.length) : null;
+  });
+  html += '<div class="n-eval-card"><h3>📈 Tren Mingguan</h3><div class="n-weektrend">';
+  var colors=['var(--red)','var(--blue)','var(--green)','var(--purple)'];
+  weekAvgs.forEach(function(v,i){
+    var h = v? Math.max(6, v) : 4;
+    html += '<div class="col"><div class="val2">'+(v!==null? v+'%':'-')+'</div>'+
+      '<div class="bar" style="height:'+h+'%; background:'+colors[i]+(v===null?';opacity:.25':'')+'"></div>'+
+      '<div class="lbl2">Minggu '+(i+1)+'</div></div>';
+  });
+  html += '</div></div>';
+
+  // strengths / weaknesses + recommendations
+  var skills = [
+    {name:'Listening', val:lAvg, icon:'🎧', tip:'Putar lagu atau video kartun berbahasa Inggris 10-15 menit setiap hari, lalu tanyakan apa yang mereka dengar.'},
+    {name:'Speaking', val:sAvg, icon:'🎤', tip:'Ajak anak berbicara bahasa Inggris sederhana setiap hari (menyebut benda, warna, perasaan) dan puji setiap usaha mereka.'},
+    {name:'Writing (Essay)', val:eAvg, icon:'✍️', tip:'Biasakan menulis 2-3 kalimat jurnal harian sederhana dalam bahasa Inggris, misalnya tentang aktivitas hari itu.'},
+    {name:'Grammar & Quiz', val:qAvg, icon:'🧩', tip:'Latih soal tata bahasa & logika ringan (odd-one-out, isian kalimat) 5-10 menit sambil bermain.'}
+  ];
+  var sorted = skills.slice().sort(function(a,b){return b.val-a.val;});
+  var strongest = sorted[0], weakest = sorted[sorted.length-1];
+
+  html += '<div class="n-eval-card"><h3>🔍 Evaluasi</h3>';
+  html += '<div class="n-note-box">💪 <b>Kekuatan utama:</b> '+strongest.icon+' '+strongest.name+' (rata-rata '+strongest.val+'%). Terus semangati anak di area ini!</div>';
+  html += '<div class="n-note-box" style="margin-top:8px;">🌱 <b>Perlu perhatian:</b> '+weakest.icon+' '+weakest.name+' (rata-rata '+weakest.val+'%). Ini area terbaik untuk difokuskan bulan depan.</div>';
+  html += '</div>';
+
+  html += '<div class="n-eval-card"><h3>🗓️ Rekomendasi untuk Bulan Depan</h3>';
+  skills.sort(function(a,b){return a.val-b.val;}).forEach(function(s){
+    html += '<div class="n-reco"><div class="ic">'+s.icon+'</div><div class="txt"><b>'+s.name+' ('+s.val+'%):</b> '+s.tip+'</div></div>';
+  });
+  if(n<30){
+    html += '<div class="n-reco"><div class="ic">🗺️</div><div class="txt"><b>Konsistensi:</b> Baru '+n+' dari 30 hari selesai. Usahakan 1 hari petualangan setiap hari sekolah agar progres tetap berjalan.</div></div>';
+  } else {
+    html += '<div class="n-reco"><div class="ic">🎉</div><div class="txt"><b>Selamat!</b> Semua 30 hari sudah selesai. Anak siap lanjut ke level olimpiade yang lebih menantang bulan depan.</div></div>';
+  }
+  html += '</div>';
+
+  html += '<div class="n-eval-card" style="display:flex; gap:10px; justify-content:space-between; align-items:center;">'+
+    '<button class="n-printbtn" id="printReportBtn">🖨️ Cetak Laporan</button>'+
+    '<button class="n-resetbtn" id="resetProgressBtn">Reset Progres</button>'+
+  '</div>';
+
+  el.innerHTML = html;
+  document.getElementById('printReportBtn').addEventListener('click', function(){ window.print(); });
+  document.getElementById('resetProgressBtn').addEventListener('click', function(){
+    if(confirm('Yakin ingin menghapus semua progres? Tindakan ini tidak bisa dibatalkan.')){
+      progress = {days:{}}; saveProgress(); renderAll();
+    }
+  });
+}
+function skillBar(label,val,color){
+  return '<div class="n-skillbar-row"><div class="lbl"><span>'+label+'</span><span>'+val+'%</span></div>'+
+    '<div class="n-skillbar-track"><div class="n-skillbar-fill" style="width:'+val+'%; background:'+color+';"></div></div></div>';
+}
+
+/* ===================== RENDER: GUIDE ===================== */
+function renderGuide(){
+  var el = document.getElementById('viewGuide');
+  var html = '';
+  html += '<div class="n-guide-card"><h4>🥷 Tentang Ninja English Quest</h4><p>Program belajar bahasa Inggris 30 hari untuk siswa Kelas 2 SD Al Abidin, dirancang mengikuti kerangka <b>Cambridge Primary English (Stage 2)</b> dan diperkaya soal bergaya <b>olimpiade</b>. Setiap hari berisi 4 aktivitas: Listening 🎧, Speaking 🎤, Writing/Essay ✍️, dan Quiz 🧩.</p></div>';
+
+  html += '<div class="n-guide-card"><h4>👪 Cara Mendampingi Anak</h4><p>1. Duduk bersama anak, gunakan headphone/speaker agar audio jelas.<br>'+
+    '2. Untuk aktivitas Speaking, izinkan akses mikrofon di browser (Chrome disarankan). Jika mikrofon tidak tersedia, anak bisa mengucapkan lalu menandai sendiri.<br>'+
+    '3. Selesaikan 1 hari per sesi (±15-20 menit) agar anak tidak lelah.<br>'+
+    '4. Cek halaman <b>Laporan &amp; Evaluasi</b> setiap akhir minggu untuk melihat perkembangan.</p></div>';
+
+  html += '<div class="n-guide-card"><h4>🗺️ Peta 4 Minggu</h4><table class="n-week-table"><tr><th>Minggu</th><th>Fokus</th><th>Hari</th></tr>'+
+    '<tr><td>1 · Kuil Permulaan</td><td>Salam, keluarga, angka, warna, hewan</td><td>1-7</td></tr>'+
+    '<tr><td>2 · Kuil Kehidupan</td><td>Makanan, tubuh, pakaian, cuaca, waktu, rumah</td><td>8-14</td></tr>'+
+    '<tr><td>3 · Gunung Tata Bahasa</td><td>Kata kerja, preposisi, sifat, perbandingan, this/that</td><td>15-21</td></tr>'+
+    '<tr><td>4 · Istana Langit</td><td>Perasaan, hobi, membaca, menulis cerita</td><td>22-28</td></tr>'+
+    '<tr><td>5 · Ujian Master</td><td>Uji coba olimpiade &amp; ujian akhir</td><td>29-30</td></tr>'+
+    '</table></div>';
+
+  html += '<div class="n-guide-card"><h4>⭐ Sistem Penilaian</h4><p>Setiap aktivitas dinilai 0-100%. Skor hari = rata-rata dari 4 aktivitas. 3 ⭐ = 85%+, 2 ⭐ = 65-84%, 1 ⭐ = di bawah 65%. Sabuk ninja naik berdasarkan jumlah hari yang diselesaikan (Putih → Kuning → Oranye → Hijau → Biru → Hitam/Master).</p></div>';
+
+  el.innerHTML = html;
+}
+
+function renderAll(){
+  renderBelt();
+  renderHome();
+  renderEval();
+  renderGuide();
+}
+
+/* ===================== NAV ===================== */
+document.querySelectorAll('.n-navbtn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.n-navbtn').forEach(function(b){ b.classList.remove('active'); });
+    btn.classList.add('active');
+    var v = btn.getAttribute('data-view');
+    currentView = v;
+    document.getElementById('viewHome').style.display = v==='home' ? '' : 'none';
+    document.getElementById('viewEval').style.display = v==='eval' ? '' : 'none';
+    document.getElementById('viewGuide').style.display = v==='guide' ? '' : 'none';
+    if(v==='eval') renderEval();
+  });
+});
+document.getElementById('beltPill').addEventListener('click', function(){
+  document.querySelectorAll('.n-navbtn').forEach(function(b){ b.classList.remove('active'); });
+  document.querySelector('[data-view="eval"]').classList.add('active');
+  document.getElementById('viewHome').style.display='none';
+  document.getElementById('viewEval').style.display='';
+  document.getElementById('viewGuide').style.display='none';
+  renderEval();
+});
+
+/* ===================== TTS / STT ===================== */
+function speak(text){
+  try{
+    window.speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = 0.88; u.pitch = 1.05;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function hasSTT(){ return ('webkitSpeechRecognition' in window) || ('SpeechRecognition' in window); }
+function similar(a,b){
+  a=(a||'').toLowerCase().replace(/[^a-z ]/g,'').trim();
+  b=(b||'').toLowerCase().replace(/[^a-z ]/g,'').trim();
+  if(!a) return 0;
+  if(a===b) return 100;
+  if(a.indexOf(b)!==-1 || b.indexOf(a)!==-1) return 75;
+  var aw=a.split(' '), bw=b.split(' ');
+  var hit=0; aw.forEach(function(w){ if(bw.indexOf(w)!==-1) hit++; });
+  return Math.round(100*hit/Math.max(aw.length,bw.length));
+}
+
+/* ===================== DAY MODAL ===================== */
+function openDay(dnum){
+  currentDay = dnum;
+  var d = DAYS[dnum];
+  dayState = {
+    listening: buildListening(d), listeningAnswers:{}, listeningScore:null,
+    speaking: buildSpeaking(d), speakingScores:{}, speakingScore:null,
+    essayText:'', essayScore:null,
+    quiz: d.quiz, quizAnswers:{}, quizScore:null,
+    activeTab:'listening'
+  };
+  var saved = progress.days[dnum];
+  if(saved){
+    if(typeof saved.listening==='number') dayState.listeningScore = saved.listening;
+    if(typeof saved.speaking==='number') dayState.speakingScore = saved.speaking;
+    if(typeof saved.essay==='number') dayState.essayScore = saved.essay;
+    if(typeof saved.quiz==='number') dayState.quizScore = saved.quiz;
+    if(saved.essayText) dayState.essayText = saved.essayText;
+  }
+  renderModal();
+}
+function closeDay(){
+  currentDay = null; dayState = null;
+  document.getElementById('modalRoot').innerHTML = '';
+}
+
+function renderModal(){
+  var d = DAYS[currentDay];
+  var root = document.getElementById('modalRoot');
+  var tabs = [
+    {id:'listening', label:'🎧 Dengar', done: dayState.listeningScore!==null},
+    {id:'speaking', label:'🎤 Ucapkan', done: dayState.speakingScore!==null},
+    {id:'essay', label:'✍️ Menulis', done: dayState.essayScore!==null},
+    {id:'quiz', label:'🧩 Tantangan', done: dayState.quizScore!==null}
+  ];
+  var html = '<div class="n-overlay" id="ninjaOverlay"><div class="n-modal">'+
+    '<div class="n-modal-head"><div class="top">'+
+      '<div><h2>'+d.icon+' Hari '+currentDay+' — '+d.title+'</h2><div class="sub">'+d.topic+'</div></div>'+
+      '<button class="n-close" id="ninjaCloseBtn">✕</button>'+
+    '</div>'+
+    '<div class="n-tabs">'+ tabs.map(function(t){
+      return '<div class="n-tab '+(dayState.activeTab===t.id?'active':'')+'" data-tab="'+t.id+'">'+t.label+(t.done?' <span class="tick">✓</span>':'')+'</div>';
+    }).join('') + '</div></div>'+
+    '<div class="n-body" id="ninjaBody"></div>'+
+  '</div></div>';
+  root.innerHTML = html;
+
+  document.getElementById('ninjaCloseBtn').addEventListener('click', closeDay);
+  document.getElementById('ninjaOverlay').addEventListener('click', function(e){ if(e.target.id==='ninjaOverlay') closeDay(); });
+  root.querySelectorAll('.n-tab').forEach(function(tab){
+    tab.addEventListener('click', function(){ dayState.activeTab = tab.getAttribute('data-tab'); renderModal(); });
+  });
+
+  renderTabBody();
+
+  // if all 4 done, show completion summary appended
+  if(tabs.every(function(t){return t.done;})){
+    finalizeDayIfNeeded();
+  }
+}
+
+function renderTabBody(){
+  var body = document.getElementById('ninjaBody');
+  var d = DAYS[currentDay];
+  if(dayState.activeTab==='listening') return renderListeningTab(body,d);
+  if(dayState.activeTab==='speaking') return renderSpeakingTab(body,d);
+  if(dayState.activeTab==='essay') return renderEssayTab(body,d);
+  if(dayState.activeTab==='quiz') return renderQuizTab(body,d);
+}
+
+/* ---------- LISTENING TAB ---------- */
+function renderListeningTab(body,d){
+  var html = '';
+  if(d.passage){
+    html += '<div class="n-card"><div class="qn">Cerita Pendek</div><h4>Dengarkan ceritanya dulu</h4>'+
+      '<div class="n-sentence">'+d.passage+'</div>'+
+      '<button class="n-play-btn" data-say="'+encodeURIComponent(d.passage)+'">🔊 Putar Cerita</button></div>';
+  }
+  dayState.listening.forEach(function(item, idx){
+    var answered = dayState.listeningAnswers[idx]!==undefined;
+    html += '<div class="n-card"><div class="qn">Soal Listening '+(idx+1)+' dari '+dayState.listening.length+'</div>'+
+      '<h4>Dengarkan lalu pilih kata yang sesuai</h4>'+
+      '<button class="n-play-btn" data-say="'+encodeURIComponent(item.sentence)+'">🔊 Putar Kalimat</button>'+
+      '<div class="n-options" style="margin-top:14px;">'+
+      item.options.map(function(opt,oi){
+        var cls='n-opt';
+        if(answered){
+          cls += oi===item.answer ? ' correct' : (oi===dayState.listeningAnswers[idx] ? ' wrong':'');
+          cls += ' disabled';
+        }
+        return '<div class="'+cls+'" data-listen-idx="'+idx+'" data-opt="'+oi+'">'+opt+'</div>';
+      }).join('') + '</div>'+
+      (answered ? '<div class="n-feedback show '+(dayState.listeningAnswers[idx]===item.answer?'ok':'bad')+'">'+
+        (dayState.listeningAnswers[idx]===item.answer? '✅ Benar! Kata yang tepat: "'+item.options[item.answer]+'"' : '❌ Belum tepat. Jawaban yang benar: "'+item.options[item.answer]+'"')+
+        '</div>' : '') +
+    '</div>';
+  });
+
+  var allAnswered = dayState.listening.every(function(_,i){ return dayState.listeningAnswers[i]!==undefined; });
+  if(allAnswered && dayState.listeningScore===null){
+    html += '<button class="n-save-btn" id="finishListeningBtn">Selesai Listening ✅</button>';
+  } else if(dayState.listeningScore!==null){
+    html += '<div class="n-tabscore"><span>Skor Listening kamu</span><span class="val">'+dayState.listeningScore+'%</span></div>';
+  }
+  body.innerHTML = html;
+
+  body.querySelectorAll('[data-say]').forEach(function(btn){
+    btn.addEventListener('click', function(){ speak(decodeURIComponent(btn.getAttribute('data-say'))); });
+  });
+  body.querySelectorAll('[data-listen-idx]').forEach(function(opt){
+    opt.addEventListener('click', function(){
+      var idx = parseInt(opt.getAttribute('data-listen-idx'),10);
+      if(dayState.listeningAnswers[idx]!==undefined) return;
+      dayState.listeningAnswers[idx] = parseInt(opt.getAttribute('data-opt'),10);
+      renderListeningTab(body,d);
+    });
+  });
+  var finishBtn = document.getElementById('finishListeningBtn');
+  if(finishBtn) finishBtn.addEventListener('click', function(){
+    var correct=0;
+    dayState.listening.forEach(function(item,i){ if(dayState.listeningAnswers[i]===item.answer) correct++; });
+    dayState.listeningScore = Math.round(100*correct/dayState.listening.length);
+    persistDayScore(); renderModal();
+  });
+}
+
+/* ---------- SPEAKING TAB ---------- */
+function renderSpeakingTab(body,d){
+  var html = '';
+  html += '<div class="n-card" style="text-align:center;">'+
+    (hasSTT() ? '<p style="font-size:12px;color:#7a7196;font-weight:700;">🎤 Tekan tombol rekam, lalu ucapkan kata dalam Bahasa Inggris dengan jelas.</p>'
+      : '<p style="font-size:12px;color:#7a7196;font-weight:700;">Browser ini belum mendukung rekam suara otomatis. Ucapkan kata bersama anak, lalu tandai sendiri hasilnya di bawah.</p>')+
+  '</div>';
+
+  dayState.speaking.forEach(function(item, idx){
+    var sc = dayState.speakingScores[idx];
+    html += '<div class="n-card">'+
+      '<div class="qn">Kata '+(idx+1)+' dari '+dayState.speaking.length+'</div>'+
+      '<div class="n-emoji-big">'+item.emoji+'</div>'+
+      '<div class="n-sentence" style="text-align:center;">"'+item.sentence+'"</div>'+
+      '<div style="text-align:center;">'+
+      '<button class="n-play-btn" data-say="'+encodeURIComponent(item.sentence)+'" style="margin-right:8px;">🔊 Dengar dulu</button>';
+    if(hasSTT()){
+      html += '<button class="n-mic-btn" data-mic-idx="'+idx+'">🎤 '+(sc!==undefined?'Ulangi':'Rekam')+'</button>';
+    } else {
+      html += '<button class="n-mic-btn" data-selfok-idx="'+idx+'">✅ Sudah diucapkan</button>';
+    }
+    html += '</div>';
+    if(sc!==undefined){
+      html += '<div class="n-feedback show '+(sc>=60?'ok':'bad')+'">'+ (sc>=60? '✅ Bagus! Skor: '+sc+'%' : '🔁 Coba lagi, ucapkan lebih jelas. Skor: '+sc+'%') +'</div>';
+    }
+    html += '</div>';
+  });
+
+  var allDone = dayState.speaking.every(function(_,i){ return dayState.speakingScores[i]!==undefined; });
+  if(allDone && dayState.speakingScore===null){
+    html += '<button class="n-save-btn" id="finishSpeakingBtn">Selesai Speaking ✅</button>';
+  } else if(dayState.speakingScore!==null){
+    html += '<div class="n-tabscore"><span>Skor Speaking kamu</span><span class="val">'+dayState.speakingScore+'%</span></div>';
+  }
+  body.innerHTML = html;
+
+  body.querySelectorAll('[data-say]').forEach(function(btn){
+    btn.addEventListener('click', function(){ speak(decodeURIComponent(btn.getAttribute('data-say'))); });
+  });
+  body.querySelectorAll('[data-selfok-idx]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var idx = parseInt(btn.getAttribute('data-selfok-idx'),10);
+      dayState.speakingScores[idx] = 85;
+      renderSpeakingTab(body,d);
+    });
+  });
+  body.querySelectorAll('[data-mic-idx]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var idx = parseInt(btn.getAttribute('data-mic-idx'),10);
+      var target = dayState.speaking[idx].word;
+      try{
+        var Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
+        var rec = new Rec();
+        rec.lang='en-US'; rec.interimResults=false; rec.maxAlternatives=1;
+        btn.textContent='🎙️ Mendengarkan...'; btn.classList.add('listening');
+        rec.onresult = function(e){
+          var transcript = e.results[0][0].transcript;
+          dayState.speakingScores[idx] = Math.max(40, similar(transcript, target));
+          renderSpeakingTab(body,d);
+        };
+        rec.onerror = function(){ btn.textContent='🎤 Coba Lagi'; btn.classList.remove('listening'); };
+        rec.onend = function(){ btn.classList.remove('listening'); };
+        rec.start();
+      }catch(e){
+        dayState.speakingScores[idx] = 80;
+        renderSpeakingTab(body,d);
+      }
+    });
+  });
+  var finishBtn = document.getElementById('finishSpeakingBtn');
+  if(finishBtn) finishBtn.addEventListener('click', function(){
+    var vals = dayState.speaking.map(function(_,i){ return dayState.speakingScores[i]||0; });
+    dayState.speakingScore = Math.round(vals.reduce(function(a,b){return a+b;},0)/vals.length);
+    persistDayScore(); renderModal();
+  });
+}
+
+/* ---------- ESSAY TAB ---------- */
+function renderEssayTab(body,d){
+  var html = '<div class="n-card">'+
+    '<div class="qn">Tugas Menulis</div>'+
+    '<h4>'+d.essayPrompt+'</h4>'+
+    '<textarea class="n-essay" id="essayInput" placeholder="Write your answer in English here...">'+(dayState.essayText||'')+'</textarea>'+
+    '<div class="n-wordcount" id="wordCountLbl">0 kata (minimal '+d.essayMin+' kata)</div>'+
+    '<div class="n-example">💡 Contoh: <i>'+d.essayExample+'</i></div>';
+  if(dayState.essayScore===null){
+    html += '<button class="n-save-btn" id="submitEssayBtn" style="margin-top:14px;" disabled>Kumpulkan Tulisan ✅</button>';
+  } else {
+    html += '<div class="n-tabscore" style="margin-top:14px;"><span>Skor Menulis kamu</span><span class="val">'+dayState.essayScore+'%</span></div>';
+  }
+  html += '</div>';
+  body.innerHTML = html;
+
+  var input = document.getElementById('essayInput');
+  var lbl = document.getElementById('wordCountLbl');
+  var btn = document.getElementById('submitEssayBtn');
+  function countWords(t){ return (t.trim().match(/\S+/g)||[]).length; }
+  function refresh(){
+    var wc = countWords(input.value);
+    lbl.textContent = wc+' kata (minimal '+d.essayMin+' kata)';
+    if(btn) btn.disabled = wc < Math.min(3,d.essayMin);
+  }
+  if(input){
+    input.addEventListener('input', function(){ dayState.essayText = input.value; refresh(); });
+    refresh();
+  }
+  if(btn) btn.addEventListener('click', function(){
+    var text = input.value;
+    var wc = countWords(text);
+    var ratio = Math.min(1, wc/d.essayMin);
+    var hasCap = /^[A-Z]/.test(text.trim());
+    var hasEnd = /[.!?]\s*$/.test(text.trim());
+    var score = Math.round(ratio*70 + (hasCap?15:0) + (hasEnd?15:0));
+    score = Math.max(30, Math.min(100,score));
+    dayState.essayScore = score;
+    persistDayScore();
+    renderModal();
+  });
+}
+
+/* ---------- QUIZ TAB ---------- */
+function renderQuizTab(body,d){
+  var html = '';
+  dayState.quiz.forEach(function(item, idx){
+    var answered = dayState.quizAnswers[idx]!==undefined;
+    html += '<div class="n-card"><div class="qn">Tantangan Olimpiade '+(idx+1)+' dari '+dayState.quiz.length+'</div>'+
+      '<h4>'+item.q+'</h4>'+
+      '<div class="n-options wide">'+
+      item.options.map(function(opt,oi){
+        var cls='n-opt';
+        if(answered){
+          cls += oi===item.answer ? ' correct' : (oi===dayState.quizAnswers[idx] ? ' wrong':'');
+          cls += ' disabled';
+        }
+        return '<div class="'+cls+'" data-quiz-idx="'+idx+'" data-opt="'+oi+'">'+opt+'</div>';
+      }).join('') + '</div>'+
+      (answered ? '<div class="n-feedback show '+(dayState.quizAnswers[idx]===item.answer?'ok':'bad')+'">'+
+        (dayState.quizAnswers[idx]===item.answer? '✅ Tepat sekali, ninja!' : '❌ Jawaban benar: "'+item.options[item.answer]+'"')+
+        '</div>' : '') +
+    '</div>';
+  });
+  var allAnswered = dayState.quiz.every(function(_,i){ return dayState.quizAnswers[i]!==undefined; });
+  if(allAnswered && dayState.quizScore===null){
+    html += '<button class="n-save-btn" id="finishQuizBtn">Selesai Tantangan ✅</button>';
+  } else if(dayState.quizScore!==null){
+    html += '<div class="n-tabscore"><span>Skor Tantangan kamu</span><span class="val">'+dayState.quizScore+'%</span></div>';
+  }
+  body.innerHTML = html;
+
+  body.querySelectorAll('[data-quiz-idx]').forEach(function(opt){
+    opt.addEventListener('click', function(){
+      var idx = parseInt(opt.getAttribute('data-quiz-idx'),10);
+      if(dayState.quizAnswers[idx]!==undefined) return;
+      dayState.quizAnswers[idx] = parseInt(opt.getAttribute('data-opt'),10);
+      renderQuizTab(body,d);
+    });
+  });
+  var finishBtn = document.getElementById('finishQuizBtn');
+  if(finishBtn) finishBtn.addEventListener('click', function(){
+    var correct=0;
+    dayState.quiz.forEach(function(item,i){ if(dayState.quizAnswers[i]===item.answer) correct++; });
+    dayState.quizScore = Math.round(100*correct/dayState.quiz.length);
+    persistDayScore(); renderModal();
+  });
+}
+
+function persistDayScore(){
+  if(!progress.days[currentDay]) progress.days[currentDay] = {};
+  var pd = progress.days[currentDay];
+  if(dayState.listeningScore!==null) pd.listening = dayState.listeningScore;
+  if(dayState.speakingScore!==null) pd.speaking = dayState.speakingScore;
+  if(dayState.essayScore!==null) pd.essay = dayState.essayScore;
+  if(dayState.quizScore!==null) pd.quiz = dayState.quizScore;
+  if(dayState.essayText) pd.essayText = dayState.essayText;
+  saveProgress();
+  renderHome(); renderBelt();
+}
+
+function finalizeDayIfNeeded(){
+  var pd = progress.days[currentDay];
+  if(pd && !pd.completed){
+    pd.completed = true;
+    pd.timestamp = Date.now();
+    saveProgress();
+    renderHome(); renderBelt();
+    showDayDoneOverlay();
+  }
+}
+
+function showDayDoneOverlay(){
+  var body = document.getElementById('ninjaBody');
+  if(!body) return;
+  var score = dayScoreOf(currentDay);
+  var stars = starsOf(score);
+  var msg = stars===3? "Luar biasa, Master Ninja Kecil!" : stars===2? "Kerja bagus, terus berlatih!" : "Bagus, ayo coba lagi besok untuk skor lebih tinggi!";
+  var extra = document.createElement('div');
+  extra.className='n-card';
+  extra.innerHTML = '<div class="n-daydone">'+
+    '<div class="big-emoji">🎉</div>'+
+    '<h3>Hari '+currentDay+' Selesai!</h3>'+
+    '<div class="n-starsrow">'+ '★'.repeat(stars)+'☆'.repeat(3-stars) +'</div>'+
+    '<p style="font-weight:800;color:#5c5470;">'+msg+' Skor hari ini: '+score+'%</p>'+
+    '<div class="n-skillbars">'+
+      skillBar('🎧 Listening', progress.days[currentDay].listening||0, 'var(--blue)')+
+      skillBar('🎤 Speaking', progress.days[currentDay].speaking||0, 'var(--red)')+
+      skillBar('✍️ Writing', progress.days[currentDay].essay||0, 'var(--green)')+
+      skillBar('🧩 Quiz', progress.days[currentDay].quiz||0, 'var(--gold)')+
+    '</div>'+
+  '</div>';
+  body.appendChild(extra);
+}
+
+loadProgress();
+})();
+</script>
+</body>
+</html>
